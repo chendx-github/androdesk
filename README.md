@@ -4,7 +4,7 @@
 一台手机上每个 App 跑在手机上自己的一块 TRUSTED 虚拟屏里，画面以 H.264 编码传到 PC，
 PC 端用 C++/Qt 自己画窗口 chrome（圆角、阴影、边框、拖拽、缩放、挂起），鼠标键盘再注入回那块屏。
 
-它是 **MacDesk**（同一作者的另一项目：Android 上的自绘 macOS 风格桌面）的**桌面端移植**：
+它是 **[MacDesk](https://github.com/chendx-github/macdesk)**（同一作者的另一项目：Android 上的自绘 macOS 风格桌面）的**桌面端移植**：
 
 | | MacDesk（源） | androdesk（本项目） |
 |---|---|---|
