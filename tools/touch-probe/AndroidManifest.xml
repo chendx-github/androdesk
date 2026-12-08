@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- androdesk 自己的触摸探针（不依赖宿主机上任何已装 App）。
+     只有一个 Activity：全屏画网格 + 十字准星，并把它收到的每一个触摸事件打进 logcat。
+     用途：验证「宿主算出来的坐标」是否等于「App 真正收到的坐标」——
+     典型场景是横屏/倒置时的点击映射（历史上多次踩过）。 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.androdesk.probe">
+
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+
+    <application android:label="AdskProbe" android:hardwareAccelerated="true">
+        <!-- taskAffinity 单独一份：避免和别的 App 抢同一个 task -->
+        <activity
+            android:name=".ProbeActivity"
+            android:taskAffinity="com.androdesk.probe.task"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density"
+            android:theme="@android:style/Theme.Material.NoActionBar">
+            <!-- 加 LAUNCHER：这样它会出现在 androdesk 的开始菜单/应用列表里，
+                 用户直接点就能打开（否则只能 am start）。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
