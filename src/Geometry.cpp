@@ -36,7 +36,7 @@ QPointF slotToGuest(const QRectF &slot, int rot, int vw, int vh, bool cover, con
     // ★ 关键结论（探针实测，别再"逆旋转"）：
     //   `injectInputEvent(ev.setDisplayId(id))` 走的是 InputDispatcher，**平台不会对注入坐标
     //   做任何显示旋转变换**，App 收到的就是逻辑坐标（旋转后的屏坐标系）。
-    //   实测（小米 2797e550，720x1280 的 VD 锁成横屏后逻辑空间 1280x720）：
+    //   实测（小米真机，720x1280 的 VD 锁成横屏后逻辑空间 1280x720）：
     //     注入 (1000,200) → 探针收到 x=1000 y=200
     //     注入 (200,700)  → 探针收到 x=200  y=700
     //   所以这里**必须原样返回逻辑坐标**。历史实现给奇数 rot 加了 (y, vw−x) 的
